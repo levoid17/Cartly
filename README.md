@@ -22,24 +22,57 @@ Cartly provides merchants and developers with the core infrastructure needed to 
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd cartly
+   git clone https://github.com/levoid17/Cartly.git
+   cd Cartly
    ```
 
-2. **Install dependencies**
+2. **Create and activate a virtual environment**
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+3. **Install dependencies**
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Configure environment**
+4. **Configure environment**
    ```bash
-   cp .env.example .env
+   Copy-Item .env.example .env
    ```
 
-4. **Start the application**
+5. **Start the application**
    ```bash
    uvicorn app.main:app --reload
    ```
+
+Open:
+
+- API root: http://127.0.0.1:8000
+- API documentation: http://127.0.0.1:8000/docs
+- Health check: http://127.0.0.1:8000/health
+
+### Run tests
+
+```bash
+pytest
+```
+
+### Backend structure
+
+```text
+app/
+├── api/
+│   ├── routes/       # HTTP endpoints
+│   └── router.py     # Registers route modules
+├── core/
+│   └── config.py     # Environment configuration
+└── main.py           # Creates and configures the application
+
+tests/
+└── test_health.py    # Tests for the initial endpoints
+```
 
 ---
 
