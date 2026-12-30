@@ -1,3 +1,4 @@
+import sentry_sdk
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -6,6 +7,12 @@ from app.core.config import get_settings
 
 
 settings = get_settings()
+
+if settings.sentry_dsn:
+    sentry_sdk.init(
+        dsn=settings.sentry_dsn,
+        traces_sample_rate=0.1,
+    )
 
 app = FastAPI(
     title=settings.app_name,
@@ -21,3 +28,4 @@ app.add_middleware(
 )
 
 app.include_router(api_router)
+
